@@ -20,7 +20,15 @@ export const common: Common = {
     homeLabel: 'ISSEUM home',
     navLabel: 'Main menu',
     menu: { space: 'The space', process: 'How to book', faq: 'FAQ' },
-    program: { label: 'Programs', soon: 'Coming soon' },
+    program: {
+      label: 'Programs',
+      soon: 'Coming soon',
+      dialog: {
+        title: 'Our programs page is on its way',
+        body: 'We will introduce the programs held at ISSEUM here soon.',
+        close: 'OK',
+      },
+    },
     inquire: 'Inquire',
     langSwitch: { label: 'KOR', aria: '한국어 페이지' },
   },

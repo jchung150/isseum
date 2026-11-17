@@ -21,8 +21,15 @@ export type Common = {
     homeLabel: string;
     navLabel: string;
     menu: { space: string; process: string; faq: string };
-    /** 아직 페이지가 없는 메뉴. 링크가 아니라 글자와 배지로 보인다. */
-    program: { label: string; soon: string };
+    /**
+     * 아직 페이지가 없는 메뉴. 누르면 페이지가 없다고 알려 주는 작은 창이 뜬다 —
+     * 메뉴처럼 생겼는데 아무 반응이 없으면 고장으로 보인다.
+     */
+    program: {
+      label: string;
+      soon: string;
+      dialog: { title: string; body: string; close: string };
+    };
     inquire: string;
     /** 다른 언어 페이지로 가는 버튼. label은 화면에 보이는 짧은 글자. */
     langSwitch: { label: string; aria: string };

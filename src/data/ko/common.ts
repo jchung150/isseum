@@ -16,7 +16,15 @@ export const common: Common = {
     homeLabel: '이씀 처음으로',
     navLabel: '주요 메뉴',
     menu: { space: '공간 안내', process: '대관 절차', faq: 'FAQ' },
-    program: { label: '프로그램', soon: '준비 중' },
+    program: {
+      label: '프로그램',
+      soon: '준비 중',
+      dialog: {
+        title: '프로그램 페이지를 준비하고 있어요',
+        body: '이씀에서 열리는 프로그램을 곧 이곳에서 소개해 드릴게요.',
+        close: '확인',
+      },
+    },
     inquire: '대관 문의',
     langSwitch: { label: 'EN', aria: 'English page' },
   },

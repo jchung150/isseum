@@ -26,7 +26,9 @@ const home = localePath(lang);
     <nav class="nav" aria-label={header.navLabel}>
       <a href={`${home}#space`}>{header.menu.space}</a>
       <a href={`${home}#process`}>{header.menu.process}</a>
-      <span class="soon">{header.program.label}<small>{header.program.soon}</small></span>
+      <button type="button" class="soon" aria-haspopup="dialog" data-program-open>
+        {header.program.label}<small>{header.program.soon}</small>
+      </button>
       <a href={`${home}#faq`}>{header.menu.faq}</a>
     </nav>
     <div class="actions">
@@ -36,6 +38,14 @@ const home = localePath(lang);
       <a class="pill pill--solid pill--sm" href="#contact">{header.inquire}</a>
     </div>
   </div>
+
+  <dialog class="dlg" aria-labelledby="program-dialog-title" data-program-dialog>
+    <h2 id="program-dialog-title" class="dlg__title">{header.program.dialog.title}</h2>
+    <p class="dlg__body">{header.program.dialog.body}</p>
+    <form method="dialog">
+      <button class="pill pill--solid pill--sm" autofocus>{header.program.dialog.close}</button>
+    </form>
+  </dialog>
 </header>
 
 <style>
@@ -86,7 +96,52 @@ const home = localePath(lang);
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    font-weight: inherit;
+    cursor: pointer;
+  }
+
+  .soon:hover {
+    color: var(--cobalt);
+  }
+
+  /* Native <dialog> + showModal(): focus trap, Esc and the top layer for free.
+     Never give it a bare display: — that beats the UA's dialog:not([open]) rule
+     and leaves it visible after close() (CLAUDE.md §함정). */
+  .dlg {
+    width: min(400px, calc(100vw - 2 * var(--side)));
+    padding: var(--space-6);
+    border: var(--rule-strong) solid var(--cobalt);
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .dlg::backdrop {
+    background: var(--scrim);
+  }
+
+  .dlg__title {
+    font-size: var(--type-faq-q);
+    font-weight: 700;
+    letter-spacing: var(--track-q);
+    line-height: var(--lead-tight);
+  }
+
+  .dlg__body {
+    margin-top: var(--space-3);
+    color: var(--body);
+    font-size: var(--type-small);
+    line-height: var(--lead-body);
+  }
+
+  .dlg form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-6);
   }
 
   .soon small {
@@ -150,4 +205,15 @@ const home = localePath(lang);
     sync();
     new ResizeObserver(sync).observe(header);
   }
+
+  // 프로그램 메뉴: 페이지가 생기기 전까지 '준비 중' 창을 띄운다.
+  const dialog = document.querySelector<HTMLDialogElement>('[data-program-dialog]');
+  document.querySelector('[data-program-open]')?.addEventListener('click', () => dialog?.showModal());
+  // 창 바깥(배경)을 눌러도 닫힌다. 배경 클릭도 target이 dialog라서 좌표로 가른다.
+  dialog?.addEventListener('click', (event) => {
+    const box = dialog.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
+  });
 </script>

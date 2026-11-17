@@ -101,6 +101,8 @@
   --gap-desc: 18px;
   --focus-ring: 3px solid var(--cobalt);
   --focus-offset: 3px;
+  /* Dims the page behind a modal dialog. */
+  --scrim: rgba(17, 17, 17, 0.45);
 
   /* ---------- Motion ---------- */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
