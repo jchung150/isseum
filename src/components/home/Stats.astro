@@ -51,13 +51,17 @@ const { stats } = content[Astro.props.lang].home;
     padding-inline: var(--space-3);
   }
 
-  .stats > div + div {
+  /* A divider only between neighbours on the same row: two per row on phone,
+     four on desktop. Adding rules per width rather than removing one, because
+     scoped CSS tags every compound, so 'div + div' outweighs ':nth-child(3)'
+     and the override silently lost (a stray line on the second row). */
+  .stats > div:nth-child(even) {
     border-left: var(--rule) solid var(--rule-soft);
   }
 
-  @media (max-width: 899px) {
-    .stats > div:nth-child(3) {
-      border-left: 0;
+  @media (min-width: 900px) {
+    .stats > div + div {
+      border-left: var(--rule) solid var(--rule-soft);
     }
   }
 
