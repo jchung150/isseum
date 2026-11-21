@@ -23,18 +23,20 @@ const { process } = home;
           <li>
             <span class="sq" aria-hidden="true">{pad2(i + 1)}</span>
             <h3>{step.title}</h3>
-            {step.link ? (
-              <p>
-                {step.body.split('{link}')[0]}
-                <a href={step.link.href} target="_blank" rel="noopener">
-                  {step.link.text}
-                  <span class="visually-hidden">{common.channels.newWindow}</span>
-                </a>
-                {step.body.split('{link}')[1]}
-              </p>
-            ) : (
-              <p>{step.body}</p>
-            )}
+            <p>
+              {/* split with a capture group: odd entries are the {name} keys. */}
+              {step.body.split(/\{(\w+)\}/).map((part, j) => {
+                const link = j % 2 ? step.links?.[part] : undefined;
+                return link ? (
+                  <a href={link.href} target="_blank" rel="noopener">
+                    {link.text}
+                    <span class="visually-hidden">{common.channels.newWindow}</span>
+                  </a>
+                ) : (
+                  part
+                );
+              })}
+            </p>
           </li>
         ))
       }
@@ -52,6 +54,10 @@ const { process } = home;
   }
 
   .flow {
+    /* Step square size. On phone the square is absolutely positioned, so each
+       step reserves at least this much height or the last square hangs out of
+       the band and eats its bottom padding (it did at tablet widths). */
+    --sq: 88px;
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
@@ -97,8 +103,8 @@ const { process } = home;
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 88px;
-    height: 88px;
+    width: var(--sq);
+    height: var(--sq);
     border: 14px solid var(--cobalt);
     background: var(--lime);
     color: var(--cobalt);
@@ -112,6 +118,7 @@ const { process } = home;
 
   @media (max-width: 899px) {
     li {
+      min-height: var(--sq);
       padding-left: 116px;
     }
 

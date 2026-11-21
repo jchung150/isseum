@@ -98,10 +98,10 @@ export type Home = {
     title: string;
     desc: string;
     /**
-     * `{link}` in a body is replaced by an inline link (not a button), e.g. the
-     * Naver Booking calendar in step 2.
+     * `{name}` in a body is replaced by the inline link (not a button) with that
+     * key in `links`, e.g. `{booking}` for the Naver Booking calendar in step 2.
      */
-    steps: { title: string; body: string; link?: { text: string; href: string } }[];
+    steps: { title: string; body: string; links?: Record<string, { text: string; href: string }> }[];
   };
   faq: { title: string; desc: string; items: FaqItem[] };
 };

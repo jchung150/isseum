@@ -3,7 +3,7 @@
  * 숫자는 facts.ts에서 읽는다. 모양은 types.ts의 Home.
  */
 
-import { bookingUrl, kakaoChannelUrl } from '../../config/site';
+import { bookingUrl, kakaoChannelUrl, naverTalkUrl } from '../../config/site';
 import {
   AREA,
   CLOSE_HOUR,
@@ -68,12 +68,16 @@ export const home: Home = {
     steps: [
       {
         title: '일정 문의',
-        body: `${kakaoChannelUrl ? '네이버 톡톡이나 카카오톡으로' : '네이버 톡톡으로'} 희망 날짜와 시간, 인원, 행사 성격을 남겨 주세요. 담당자가 예약 가능 여부를 안내해 드립니다.`,
+        body: `${kakaoChannelUrl ? '{naverTalk}이나 {kakao}으로' : '{naverTalk}으로'} 희망 날짜와 시간, 인원, 행사 성격을 남겨 주세요. 담당자가 예약 가능 여부를 안내해 드립니다.`,
+        links: {
+          naverTalk: { text: '네이버 톡톡', href: naverTalkUrl },
+          ...(kakaoChannelUrl ? { kakao: { text: '카카오톡', href: kakaoChannelUrl } } : {}),
+        },
       },
       {
         title: '예약 및 결제',
-        body: '가능하다는 안내를 받으시면 {link}에서 같은 날짜와 시간으로 예약하고 결제해 주세요.',
-        link: { text: '네이버 예약', href: bookingUrl },
+        body: '가능하다는 안내를 받으시면 {booking}에서 같은 날짜와 시간으로 예약하고 결제해 주세요.',
+        links: { booking: { text: '네이버 예약', href: bookingUrl } },
       },
       {
         title: '이용 매뉴얼 전송',

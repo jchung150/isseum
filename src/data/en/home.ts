@@ -3,7 +3,7 @@
  * same facts (read from facts.ts), same order, same shape (types.ts → Home).
  */
 
-import { bookingUrl } from '../../config/site';
+import { bookingUrl, kakaoChannelUrl, naverTalkUrl } from '../../config/site';
 import {
   AREA,
   CLOSE_HOUR,
@@ -72,12 +72,16 @@ export const home: Home = {
     steps: [
       {
         title: 'Ask about dates',
-        body: `Message us ${channelPhrase} with your preferred date and time, number of guests and type of event. We will let you know whether it is available.`,
+        body: `Message us ${kakaoChannelUrl ? 'on {naverTalk} or {kakao}' : 'on {naverTalk}'} with your preferred date and time, number of guests and type of event. We will let you know whether it is available.`,
+        links: {
+          naverTalk: { text: 'Naver TalkTalk', href: naverTalkUrl },
+          ...(kakaoChannelUrl ? { kakao: { text: 'KakaoTalk', href: kakaoChannelUrl } } : {}),
+        },
       },
       {
         title: 'Book and pay',
-        body: 'Once we confirm, book and pay for the same date and time on {link}.',
-        link: { text: 'Naver Booking', href: bookingUrl },
+        body: 'Once we confirm, book and pay for the same date and time on {booking}.',
+        links: { booking: { text: 'Naver Booking', href: bookingUrl } },
       },
       {
         title: 'Get the guide',
