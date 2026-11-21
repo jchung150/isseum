@@ -5,7 +5,6 @@
  * and a rounded photo that crossfades through the event shots.
  */
 import { Image } from 'astro:assets';
-import Emblem from '../Emblem.astro';
 import { content } from '../../data';
 import type { Lang } from '../../data/i18n';
 import { heroPhotos } from '../../data/media';
@@ -52,7 +51,6 @@ const STEP = 3;
           ))
         }
       </div>
-      <Emblem class="hero__emb" />
     </div>
   </div>
 </section>
@@ -158,20 +156,6 @@ const STEP = 3;
   @media (prefers-reduced-motion: reduce) {
     .hero__photo :global(img + img) {
       animation: none;
-    }
-  }
-
-  .hero__vis :global(.hero__emb) {
-    position: absolute;
-    left: -28px;
-    bottom: 48px;
-    --w: 92px;
-  }
-
-  @media (max-width: 899px) {
-    .hero__vis :global(.hero__emb) {
-      left: -6px;
-      --w: 64px;
     }
   }
 </style>
