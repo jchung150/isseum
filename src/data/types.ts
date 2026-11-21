@@ -91,6 +91,8 @@ export type Home = {
     next: string;
     prevLabel: string;
     nextLabel: string;
+    /** 사진을 누르면 뜨는 크게 보기 창. open은 각 사진 링크에 덧붙는 숨은 안내. */
+    viewer: { label: string; open: string; close: string; prev: string; next: string };
     /** 갤러리 사진의 대체 텍스트. media.ts의 id마다 하나씩. */
     alts: Record<PhotoId, string>;
   };

@@ -103,6 +103,8 @@
   --focus-offset: 3px;
   /* Dims the page behind a modal dialog. */
   --scrim: rgba(17, 17, 17, 0.45);
+  /* Behind the photo viewer: dark enough that the photo is all you see. */
+  --scrim-strong: rgba(17, 17, 17, 0.92);
 
   /* ---------- Motion ---------- */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);

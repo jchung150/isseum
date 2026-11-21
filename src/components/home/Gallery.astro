@@ -5,8 +5,11 @@
  * Without script the strip scrolls sideways with snap points, so every photo is
  * still reachable. Script switches it to paged mode and reveals the buttons.
  * Prev/next never grey out (owner's call); at either end they simply stop.
+ *
+ * Each photo links to its large version. Without script that link just opens
+ * the image; with script it opens a native <dialog> viewer instead.
  */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { content } from '../../data';
 import type { Lang } from '../../data/i18n';
 import { galleryPhotos, photos } from '../../data/media';
@@ -18,6 +21,8 @@ interface Props {
 const { space } = content[Astro.props.lang].home;
 const PER_PAGE = 3;
 const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
+/** The viewer's image. 1600px wide fills a laptop screen without a 4000px download. */
+const large = await Promise.all(galleryPhotos.map((id) => getImage({ src: photos[id], width: 1600 })));
 ---
 
 <section class="band gallery-band on-ink" id="space" aria-labelledby="space-title">
@@ -33,13 +38,16 @@ const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
           {
             galleryPhotos.map((id, i) => (
               <li>
-                <Image
-                  src={photos[id]}
-                  alt={space.alts[id]}
-                  widths={[400, 600, 800]}
-                  sizes="(min-width: 1200px) 370px, 33vw"
-                  loading={i < PER_PAGE ? 'eager' : 'lazy'}
-                />
+                <a class="gal__open" href={large[i].src} data-open={i}>
+                  <Image
+                    src={photos[id]}
+                    alt={space.alts[id]}
+                    widths={[400, 600, 800]}
+                    sizes="(min-width: 1200px) 370px, 33vw"
+                    loading={i < PER_PAGE ? 'eager' : 'lazy'}
+                  />
+                  <span class="visually-hidden">{space.viewer.open}</span>
+                </a>
               </li>
             ))
           }
@@ -51,6 +59,16 @@ const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
         <button type="button" class="pill gal__btn" data-next aria-label={space.nextLabel}>{space.next}</button>
       </div>
     </div>
+
+    <dialog class="lb" aria-label={space.viewer.label} data-lb>
+      <div class="lb__frame">
+        <img class="lb__img" src={large[0].src} alt="" data-lb-img />
+        <p class="lb__cap"><span data-lb-cap></span> <span class="lb__count"><span data-lb-n>1</span> / {galleryPhotos.length}</span></p>
+      </div>
+      <button type="button" class="lb__btn lb__close" data-lb-close aria-label={space.viewer.close}><span aria-hidden="true">✕</span></button>
+      <button type="button" class="lb__btn lb__prev" data-lb-prev aria-label={space.viewer.prev}><span aria-hidden="true">←</span></button>
+      <button type="button" class="lb__btn lb__next" data-lb-next aria-label={space.viewer.next}><span aria-hidden="true">→</span></button>
+    </dialog>
   </div>
 </section>
 
@@ -87,6 +105,12 @@ const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
     flex: 0 0 calc((100% - 2 * var(--g)) / 3);
     min-width: 0;
     scroll-snap-align: start;
+  }
+
+  .gal__open {
+    display: block;
+    border-radius: var(--radius-card);
+    cursor: zoom-in;
   }
 
   .gal__track :global(img) {
@@ -146,6 +170,110 @@ const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
       transition: none;
     }
   }
+
+  /* Photo viewer. Never give the <dialog> itself a display value: that beats the
+     UA's dialog:not([open]) rule and leaves it on screen after close(). */
+  .lb {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+  }
+
+  .lb::backdrop {
+    background: var(--scrim-strong);
+  }
+
+  /* Freeze the page behind the viewer. CSS rather than script, so it can never
+     be left locked if a close event is missed. */
+  :global(html):has(.lb[open]) {
+    overflow: hidden;
+  }
+
+  .lb__frame {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    height: 100%;
+    padding: 72px 88px 24px;
+  }
+
+  .lb__img {
+    max-width: 100%;
+    max-height: calc(100dvh - 150px);
+    object-fit: contain;
+    border-radius: var(--radius-card);
+  }
+
+  .lb__cap {
+    color: var(--on-dark-muted);
+    font-size: var(--type-meta);
+    text-align: center;
+  }
+
+  .lb__count {
+    margin-left: var(--space-2);
+    font-family: var(--font-latin);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lb__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: var(--rule-strong) solid var(--paper);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--paper);
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .lb__btn:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .lb__close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .lb__prev,
+  .lb__next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .lb__prev {
+    left: var(--space-4);
+  }
+
+  .lb__next {
+    right: var(--space-4);
+  }
+
+  /* Phone: the photo takes the full width; arrows drop to the bottom corners. */
+  @media (max-width: 639px) {
+    .lb__frame {
+      padding: 72px var(--space-4) 88px;
+    }
+
+    .lb__prev,
+    .lb__next {
+      top: auto;
+      bottom: var(--space-5);
+      translate: none;
+    }
+  }
 </style>
 
 <script>
@@ -180,5 +308,49 @@ const pages = Math.ceil(galleryPhotos.length / PER_PAGE);
     gal.setAttribute('data-ready', '');
     nav.hidden = false;
     show();
+  }
+
+  // Photo viewer. The links already point at the large image, so the viewer
+  // reads its sources from them instead of a second list.
+  const lb = document.querySelector<HTMLDialogElement>('[data-lb]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-open]')];
+  const lbImg = lb?.querySelector<HTMLImageElement>('[data-lb-img]');
+  if (lb && lbImg && links.length) {
+    const cap = lb.querySelector('[data-lb-cap]');
+    const num = lb.querySelector('[data-lb-n]');
+    let at = 0;
+
+    const view = (i: number) => {
+      at = (i + links.length) % links.length;
+      const link = links[at];
+      const alt = link.querySelector('img')?.alt ?? '';
+      lbImg.src = link.href;
+      lbImg.alt = alt;
+      if (cap) cap.textContent = alt;
+      if (num) num.textContent = String(at + 1);
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        view(i);
+        lb.showModal();
+      }),
+    );
+    // Back to the photo you were on, which may differ from the one you opened.
+    lb.addEventListener('close', () => links[at]?.focus());
+
+    lb.querySelector('[data-lb-close]')?.addEventListener('click', () => lb.close());
+    lb.querySelector('[data-lb-prev]')?.addEventListener('click', () => view(at - 1));
+    lb.querySelector('[data-lb-next]')?.addEventListener('click', () => view(at + 1));
+    lb.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') view(at - 1);
+      if (event.key === 'ArrowRight') view(at + 1);
+    });
+    // The dialog fills the screen, so a click that lands on the dialog itself
+    // (not the photo, caption or a button) is a click on the dark area.
+    lb.addEventListener('click', (event) => {
+      if (event.target === lb || event.target === lb.querySelector('.lb__frame')) lb.close();
+    });
   }
 </script>

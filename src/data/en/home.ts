@@ -54,6 +54,7 @@ export const home: Home = {
     next: 'Next →',
     prevLabel: 'Previous 3 photos',
     nextLabel: 'Next 3 photos',
+    viewer: { label: 'Photo viewer', open: 'view larger', close: 'Close', prev: 'Previous photo', next: 'Next photo' },
     alts: {
       hallWorkshop: 'Main hall set with tables, chairs and a lectern',
       hallWide: 'Wide view of the main hall with its stage and large TV',

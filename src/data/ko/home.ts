@@ -50,6 +50,7 @@ export const home: Home = {
     next: '다음 →',
     prevLabel: '이전 사진 3장',
     nextLabel: '다음 사진 3장',
+    viewer: { label: '사진 크게 보기', open: '크게 보기', close: '닫기', prev: '이전 사진', next: '다음 사진' },
     alts: {
       hallWorkshop: '테이블과 의자를 배치하고 강연대를 세팅한 메인 홀',
       hallWide: '무대와 대형 TV를 갖춘 메인 홀 와이드 전경',
