@@ -41,7 +41,10 @@ const alternates = translated
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Absolute URL required — Kakao, Slack and Facebook won't resolve a relative one.
 // One per language; source is brand/og/og.html.
-const ogImage = new URL(lang === 'en' ? '/og-image-en.jpg' : '/og-image.jpg', Astro.site).href;
+// KakaoTalk (and Facebook) cache the image by URL for weeks and ignore a changed
+// file at the same address. Bump OG_VERSION whenever the image is regenerated.
+const OG_VERSION = '2026-11-22';
+const ogImage = new URL(`${lang === 'en' ? '/og-image-en.jpg' : '/og-image.jpg'}?v=${OG_VERSION}`, Astro.site).href;
 
 const hhmm = (h: number) => `${String(h).padStart(2, '0')}:00`;
 /** 시간당 요금 범위. facts.ts에서 계산하므로 요금이 바뀌면 따라온다. */
