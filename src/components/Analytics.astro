@@ -29,11 +29,14 @@ import { umami } from '../config/site';
   /** 스크립트가 막혔거나 아직 안 떴으면 조용히 넘어간다. */
   const track = (event: string, data?: Data) => window.umami?.track(event, data);
 
-  /** 섹션 이름. 히어로처럼 id 없는 섹션은 제목 id에서 '-title'을 뗀다. */
+  /**
+   * 누른 위치. 홈은 섹션 이름(히어로처럼 id 없는 섹션은 제목 id에서 '-title'을 뗀다),
+   * 규정 · 이용 안내 본문은 'content' — 어느 페이지였는지는 Umami가 URL로 따로 남긴다.
+   */
   const placeOf = (el: Element): string => {
     if (el.closest('[data-promo]')) return 'notice';
     const box = el.closest('header, footer, section');
-    if (!box) return 'other';
+    if (!box) return 'content';
     if (box.tagName === 'HEADER') return 'header';
     if (box.tagName === 'FOOTER') return 'footer';
     return box.id || box.getAttribute('aria-labelledby')?.replace(/-title$/, '') || 'section';
