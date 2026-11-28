@@ -288,9 +288,11 @@ src/
 
 해두면 좋은 것:
 
-6. **분석 도구가 없다.** 어디서 이탈하는지, 모바일 비중이 얼마인지 알 수 없다. Cloudflare Web
-   Analytics는 쿠키가 없어 개인정보 고지를 건드리지 않는다 — GA를 붙이면 처리위탁처가 늘어
-   PIPA 고지를 고쳐야 한다.
+6. **분석은 Umami(cloud.umami.is, EU 리전, 2026-11-28).** 쿠키가 없어 개인정보 고지를
+   건드리지 않는다 — GA로 바꾸면 처리위탁처가 늘어 PIPA 고지를 고쳐야 한다. 이벤트는
+   `components/Analytics.astro` 하나가 클릭 위임으로 보낸다(`contact` 채널·위치, `section-view`,
+   `faq-open`, `photo-open`, `inquire-button`, `program-click`). `www.isseum.com`에서만 기록한다.
+   톡톡·카카오톡 문의 뒤의 실제 예약률은 사이트 밖이라 잴 수 없고 소유자가 손으로 센다.
 7. **폰트 자체 호스팅·서브셋팅** (현재 CDN, 한국어 웹폰트는 무겁다).
 8. **`drive-download-20260819T100341Z-1-001/`(25 MB)가 저장소 루트에 커밋돼 있다.** 장비 원본
     내려받기 폴더로 아무것도 import하지 않는다. 저장소 밖으로 옮기고 삭제할 것.

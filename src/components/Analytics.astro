@@ -1,0 +1,97 @@
+---
+/**
+ * Umami 분석 태그와 이벤트. 소유자가 보려는 것은 셋이다:
+ *   1. 방문자 중 톡톡 · 카카오톡(그리고 예약 · 전화 · 이메일)으로 넘어간 비율 → `contact`
+ *   2. 홈의 어느 섹션까지 봤는지 → `section-view`
+ *   3. 문의 뒤 실제 예약률은 네이버 · 카카오 안에서 일어나 여기서 잴 수 없다. 손으로 센다.
+ *
+ * 링크마다 속성을 붙이지 않고 문서 하나에 클릭 위임을 건다. 채널은 config/site.ts의
+ * URL과 비교해 정하므로, 링크를 새로 더해도 자동으로 잡힌다.
+ *
+ * 태그는 umami.domain에서만 기록한다(data-domains). dev에서는 window.umami가 있어도
+ * 아무것도 보내지 않는다.
+ */
+import { umami } from '../config/site';
+---
+
+<script is:inline defer src={umami.src} data-website-id={umami.websiteId} data-domains={umami.domain}></script>
+
+<script>
+  import { bookingUrl, business, kakaoChannelUrl, naverTalkUrl } from '../config/site';
+
+  type Data = Record<string, string | number>;
+  declare global {
+    interface Window {
+      umami?: { track: (event: string, data?: Data) => void };
+    }
+  }
+
+  /** 스크립트가 막혔거나 아직 안 떴으면 조용히 넘어간다. */
+  const track = (event: string, data?: Data) => window.umami?.track(event, data);
+
+  /** 섹션 이름. 히어로처럼 id 없는 섹션은 제목 id에서 '-title'을 뗀다. */
+  const placeOf = (el: Element): string => {
+    if (el.closest('[data-promo]')) return 'notice';
+    const box = el.closest('header, footer, section');
+    if (!box) return 'other';
+    if (box.tagName === 'HEADER') return 'header';
+    if (box.tagName === 'FOOTER') return 'footer';
+    return box.id || box.getAttribute('aria-labelledby')?.replace(/-title$/, '') || 'section';
+  };
+
+  const channelOf = (href: string): string | null => {
+    if (href === naverTalkUrl) return 'naver-talk';
+    if (kakaoChannelUrl && href === kakaoChannelUrl) return 'kakao';
+    if (href === bookingUrl) return 'naver-booking';
+    if (href === `tel:${business.publicPhone}`) return 'phone';
+    if (href === `mailto:${business.email}`) return 'email';
+    return null;
+  };
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+
+    const link = target.closest('a');
+    if (link) {
+      const href = link.getAttribute('href') ?? '';
+      const channel = channelOf(href);
+      if (channel) return track('contact', { channel, place: placeOf(link) });
+      // "대관 문의하기"처럼 푸터 연락처로 내려가는 버튼. 실제 이동은 위 contact가 잡는다.
+      if (href === '#contact') return track('inquire-button', { place: placeOf(link) });
+      if (link.hasAttribute('data-open')) return track('photo-open', { photo: Number(link.dataset.open) + 1 });
+    }
+    if (target.closest('[data-program-open]')) track('program-click');
+  });
+
+  // FAQ: 어떤 질문을 펼치는지가 손님이 망설이는 지점이다. toggle은 버블링하지 않아 캡처로 받는다.
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const details = e.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open || !details.closest('#faq')) return;
+      const q = details.querySelector('summary')?.textContent?.trim();
+      if (q) track('faq-open', { question: q });
+    },
+    true,
+  );
+
+  // 홈 섹션 도달. 섹션당 한 번, 3할 이상 보였을 때. 푸터(#contact)는 모든 페이지에
+  // 있으므로 홈(#space가 있는 페이지)에서만 잰다.
+  const sections = ['space', 'process', 'faq', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  if (document.getElementById('space') && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          seen.unobserve(entry.target);
+          track('section-view', { section: entry.target.id });
+        }
+      },
+      { threshold: 0.3 },
+    );
+    sections.forEach((el) => seen.observe(el));
+  }
+</script>

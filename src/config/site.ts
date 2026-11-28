@@ -53,3 +53,15 @@ export const business = {
 
 /** 네이버 지도 공유 링크. 구조화 데이터(BaseLayout의 hasMap)만 쓴다. */
 export const naverMapUrl = 'https://naver.me/xRgs5iMX';
+
+/**
+ * Umami 웹 분석(cloud.umami.is, EU 리전). 쿠키를 쓰지 않고 IP를 저장하지 않아서
+ * 개인정보 고지를 새로 만들 필요가 없는 쪽을 골랐다(2026-11-28). 클릭 · 섹션 이벤트는
+ * components/Analytics.astro가 보낸다.
+ */
+export const umami = {
+  src: 'https://cloud.umami.is/script.js',
+  websiteId: '49d7f067-2413-4d6f-9c91-c87450a3efe1',
+  /** 이 호스트에서만 기록한다. localhost · 미리보기 방문이 통계에 섞이지 않게. */
+  domain: 'www.isseum.com',
+} as const;
