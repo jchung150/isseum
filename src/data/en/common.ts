@@ -34,7 +34,8 @@ export const common: Common = {
   },
   notice: {
     region: 'Notice',
-    text: 'Welcome to ISSEUM.',
+    // Year-end line (2026-11-28). Back to 'Welcome to ISSEUM.' in January.
+    text: 'Wrap up the year together at ISSEUM. Now taking enquiries for year-end parties, gatherings and workshops.',
     link: 'Inquire →',
     close: 'Close notice',
   },
