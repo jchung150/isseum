@@ -35,3 +35,16 @@ worker-configuration.d.ts
 
 # Poster print PDFs (~22 MB each); rebuild with brand/posters/print/make.py
 brand/posters/print/pdf/
+
+# Only site development goes to GitHub. Marketing and operations work stays local.
+# brand/ keeps only what the site build and design tokens depend on.
+# Files already tracked under brand/ stay tracked until removed with `git rm --cached`.
+brand/*
+!brand/decisions.md
+!brand/typography.md
+!brand/og/
+marketing/
+ops/
+_workspace/
+.claude/skills/
+.claude/settings.json
