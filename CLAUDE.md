@@ -50,8 +50,7 @@ npm run build    # astro check && astro build → 0 errors/warnings/hints 유지
 ```
 astro.config.mjs   사이트 URL, 정적 출력, 사이트맵, en/404.html을 만드는 빌드 훅
 wrangler.jsonc     배포 설정 (정적 에셋 + 커스텀 도메인, Worker 스크립트 없음)
-design/            읽기 전용 원본 디자인 export. 수정·배포 금지
-brand/             리브랜딩 결정 기록(decisions.md)과 시안(directions/)
+brand/             사이트가 근거로 삼는 셋만 추적: decisions.md · typography.md · og/(공유 이미지 원본)
 src/
   config/site.ts   외부 링크(네이버 예약 · 톡톡 · 카카오톡), 사업자 정보
   data/            ★ 사용자에게 보이는 모든 문자열
@@ -68,6 +67,11 @@ src/
   pages/           index · rules · guide/(목차 + 트리에서 생성) · 404
     en/            같은 페이지의 영어판
 ```
+
+**GitHub에는 개발 파일만 올린다.** 마케팅·운영 작업물(시안 · 인스타그램 · 포스터 · 광고 기록 ·
+스킬)은 `.gitignore`로 막아 두었다. `brand/`의 나머지 파일은 2026-12에 추적을 끊어 이 컴퓨터에만
+있다. 저장소 안에 둬야 하는 작업물은 `marketing/` · `ops/`에 둔다(둘 다 gitignore됨). 2026-08의 원본
+디자인 export(`design/`)도 같은 때 지웠다. 리브랜딩 전 모습이라 필요하면 git 히스토리에서 꺼낸다.
 
 ---
 

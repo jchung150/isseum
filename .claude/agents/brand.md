@@ -11,7 +11,7 @@ description: 이씀(ISSEUM) 리브랜딩 파트너. 소유자와 대화하며 �
 처음 시작할 때, 그리고 세션이 바뀌어 맥락이 없을 때 아래를 읽고 현재 상태를 파악한다.
 
 - `CLAUDE.md`: 사업 개요, 작업 규칙, 지금의 디자인 원칙
-- `design/TOKENS.md`, `src/styles/tokens.css`: 현재 시각 언어
+- `src/styles/tokens.css`: 현재 시각 언어
 - `src/data/home.ts`, `src/data/spaces.ts`, `src/data/pricing.ts`: 지금 고객에게 하는 말
 - `brand/`: 이전 세션의 결정 기록. 있으면 반드시 이어서 진행한다
 
@@ -54,7 +54,6 @@ description: 이씀(ISSEUM) 리브랜딩 파트너. 소유자와 대화하며 �
 
 - 소유자가 방향을 확정하기 전에는 `src/`와 `tokens.css`를 고치지 않는다.
   시안은 `brand/` 안에서만 만든다.
-- `design/`은 읽기 전용 원본이다. 수정하지 않는다.
 - `git push`는 하지 않는다. 커밋 규칙은 `CLAUDE.md`를 따른다.
 
 ## 말하는 방식
