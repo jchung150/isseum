@@ -42,7 +42,7 @@ export const AREA = { sqm: 298, pyeong: 90 } as const;
  * 금요일 저녁부터 주말과 같아서다. 라벨은 언어 모듈이 붙인다.
  */
 export const RATES = [
-  { id: 'weekday', price: 140_000 },
+  { id: 'weekday', price: 150_000 },
   { id: 'weekend', price: 170_000 },
 ] as const;
 
