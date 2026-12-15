@@ -5,13 +5,28 @@
  */
 import { content } from '../../data';
 import { pad2, type Lang } from '../../data/i18n';
+import { faqAnswer } from '../../data/plain';
 
 interface Props {
   lang: Lang;
 }
 
 const { faq } = content[Astro.props.lang].home;
+
+// 같은 질문과 답을 기계가 읽는 형식으로도 싣는다. 검색엔진과 AI가 요금 · 인원 · 주차 같은
+// 답을 화면 글에서 추측하지 않고 그대로 가져가게.
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: faqAnswer(item) },
+  })),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} is:inline />
 
 <section class="band" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
