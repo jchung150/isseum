@@ -2,9 +2,11 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { business, naverMapUrl, naverSiteVerification } from '../config/site';
+import { business, geo, googleMapsUrl, naverMapUrl, naverSiteVerification } from '../config/site';
+import { rateLabel as koRateLabel } from '../data/ko/home';
+import { rateLabel as enRateLabel } from '../data/en/home';
 import { content } from '../data';
-import { CLOSE_HOUR, MAX_GUESTS, OPEN_HOUR, RATES } from '../data/facts';
+import { CLOSE_HOUR, MAX_GUESTS, MIN_HOURS, OPEN_HOUR, RATES } from '../data/facts';
 import { LANGS, langMeta, localePath, type Lang } from '../data/i18n';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -70,7 +72,10 @@ const jsonLd = {
     addressRegion: '서울특별시',
     addressCountry: 'KR',
   },
-  hasMap: naverMapUrl,
+  geo: { '@type': 'GeoCoordinates', ...geo },
+  hasMap: [naverMapUrl, googleMapsUrl],
+  // 같은 업체의 다른 얼굴. 에이전트가 사이트 · 네이버 플레이스 · 구글 프로필을 한 곳으로 묶게.
+  sameAs: [naverMapUrl, googleMapsUrl],
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: [
@@ -81,6 +86,26 @@ const jsonLd = {
   },
   priceRange: `₩${Math.min(...prices).toLocaleString('en-US')}–₩${Math.max(...prices).toLocaleString('en-US')}`,
   maximumAttendeeCapacity: MAX_GUESTS,
+  // 요금을 기계가 비교할 수 있게: 시간당 · 부가세 포함 · 최소 MIN_HOURS시간 · 전체 대관.
+  makesOffer: RATES.map((rate) => ({
+    '@type': 'Offer',
+    name: (lang === 'en' ? enRateLabel : koRateLabel)[rate.id],
+    priceCurrency: 'KRW',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: rate.price,
+      priceCurrency: 'KRW',
+      unitCode: 'HUR',
+      valueAddedTaxIncluded: true,
+      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: MIN_HOURS, unitCode: 'HUR' },
+    },
+  })),
+  // 대관에 포함된 장비. FAQ의 장비 목록을 그대로 쓴다.
+  amenityFeature: (content[lang].home.faq.items.find((item) => item.id === 'equipment')?.list ?? []).map((name) => ({
+    '@type': 'LocationFeatureSpecification',
+    name,
+    value: true,
+  })),
 };
 ---
 

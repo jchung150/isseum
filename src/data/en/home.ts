@@ -22,7 +22,8 @@ import { grouped } from '../i18n';
 import type { Home } from '../types';
 import { askAnywhere, channelPhrase } from './phrases';
 
-const rateLabel = {
+/** 요금 이름. FAQ 요금표와 구조화 데이터(BaseLayout의 makesOffer)가 함께 읽는다. */
+export const rateLabel = {
   weekday: 'Weekdays (Mon–Thu)',
   weekend: 'Weekends (Fri–Sun) & public holidays',
 } as const;

@@ -54,6 +54,15 @@ export const business = {
 /** 네이버 지도 공유 링크. 구조화 데이터(BaseLayout의 hasMap)만 쓴다. */
 export const naverMapUrl = 'https://naver.me/xRgs5iMX';
 
+/** 구글 비즈니스 프로필(구글 지도) 공유 링크. 소유자가 준 것(2026-12-15). 구조화 데이터만 쓴다. */
+export const googleMapsUrl = 'https://maps.app.goo.gl/WhNstZUUZJHhPkDv8';
+
+/**
+ * 좌표. 구글 프로필의 플러스 코드 8Q98HW49+PXX를 풀어 얻었다(2026-12-15). 에이전트가
+ * "홍대입구역 근처"처럼 거리로 후보를 고를 때 쓴다.
+ */
+export const geo = { latitude: 37.556863, longitude: 126.919984 } as const;
+
 /**
  * Umami 웹 분석(cloud.umami.is, EU 리전). 쿠키를 쓰지 않고 IP를 저장하지 않아서
  * 개인정보 고지를 새로 만들 필요가 없는 쪽을 골랐다(2026-11-28). 클릭 · 섹션 이벤트는

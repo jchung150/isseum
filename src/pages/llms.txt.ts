@@ -6,7 +6,7 @@
  * 이 파일의 뼈대다.
  */
 import type { APIRoute } from 'astro';
-import { business, bookingUrl, kakaoChannelUrl, naverTalkUrl } from '../config/site';
+import { business, bookingUrl, geo, googleMapsUrl, kakaoChannelUrl, naverMapUrl, naverTalkUrl } from '../config/site';
 import { content } from '../data';
 import { LANGS, localePath, type Lang } from '../data/i18n';
 import { faqAnswer, withLinks } from '../data/plain';
@@ -47,6 +47,7 @@ export const GET: APIRoute = () => {
       `- Phone: ${business.publicPhone}`,
       `- Email: ${business.email}`,
       `- Address: ${business.address} / ${content.en.common.footer.business.address.value}`,
+      `- Map: ${naverMapUrl} (Naver) · ${googleMapsUrl} (Google) · ${geo.latitude}, ${geo.longitude}`,
     ].join('\n'),
     ...LANGS.map(section),
   ].join('\n\n');

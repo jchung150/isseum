@@ -22,7 +22,8 @@ import { grouped, pad2 } from '../i18n';
 import type { Home } from '../types';
 import { channelPhrase } from './common';
 
-const rateLabel = { weekday: '주중 (월–목)', weekend: '주말 (금–일) · 공휴일' } as const;
+/** 요금 이름. FAQ 요금표와 구조화 데이터(BaseLayout의 makesOffer)가 함께 읽는다. */
+export const rateLabel = { weekday: '주중 (월–목)', weekend: '주말 (금–일) · 공휴일' } as const;
 /** 촬영 · 장기 대관처럼 따로 견적하는 문의를 받는 곳. */
 const askAnywhere = `${kakaoChannelUrl ? '톡톡, 카카오톡' : '톡톡'}, 전화 또는 이메일로`;
 
