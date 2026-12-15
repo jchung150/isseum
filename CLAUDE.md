@@ -299,6 +299,11 @@ src/
    `components/Analytics.astro` 하나가 클릭 위임으로 보낸다(`contact` 채널·위치, `section-view`,
    `faq-open`, `photo-open`, `inquire-button`, `program-click`). `www.isseum.com`에서만 기록한다.
    톡톡·카카오톡 문의 뒤의 실제 예약률은 사이트 밖이라 잴 수 없고 소유자가 손으로 센다.
+   **AI 크롤러는 전부 허용한다(2026-12-15, 소유자 결정).** 숨길 게 없는 홍보 사이트라 AI가 이씀을 알수록
+   이득이다. 차단은 Cloudflare 대시보드에 있었다: AI Crawl Control의 **Bot Preference Sync**(robots.txt
+   앞에 차단 목록과 `ai-train=no`를 붙인다)와 Security의 **AI bot access**(403). 둘 다 껐다. AI가 읽는
+   요약은 `/llms.txt`(`src/pages/llms.txt.ts`)와 홈 FAQ의 `FAQPage` JSON-LD이고, 둘 다 화면과 같은
+   데이터에서 만든다(`src/data/plain.ts`).
 7. **폰트 자체 호스팅·서브셋팅** (현재 CDN, 한국어 웹폰트는 무겁다).
 8. **`src/assets/`가 84 MB다.** 사진을 받을 때마다 긴 변 2000px으로 줄이고 있지만(원본은
     4000px으로 들어온다) 계속 커진다. git은 지운 뒤에도 과거 버전을 들고 있으므로, **커밋
