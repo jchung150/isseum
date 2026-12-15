@@ -5,7 +5,7 @@
  * target of every inquiry CTA on the site, so every page renders this.
  */
 import Emblem from './Emblem.astro';
-import { business, kakaoChannelUrl, naverTalkUrl } from '../config/site';
+import { business, instagram, kakaoChannelUrl, naverTalkUrl } from '../config/site';
 import { content } from '../data';
 import type { Lang } from '../data/i18n';
 
@@ -63,6 +63,11 @@ const chats = [
         <dt>{biz.address.term}</dt><dd>{biz.address.value}</dd>
         <dt>{biz.registration.term}</dt><dd>{business.registrationNumber}</dd>
       </dl>
+      <a class="insta" href={instagram.url} target="_blank" rel="noopener">
+        <span class="ch__label">{footer.instagram}</span>
+        <span class="insta__handle">{instagram.handle}<span aria-hidden="true"> ↗</span></span>
+        <span class="visually-hidden">{channels.newWindow}</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -176,6 +181,38 @@ const chats = [
   }
 
   .biz dt {
+    color: var(--lime);
+  }
+
+  /* 사업자 정보 오른쪽(좁은 화면에서는 아래)에 붙는 인스타그램. 문의 카드보다 한 단계 작게. */
+  @media (min-width: 640px) {
+    .biz {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+  }
+
+  .insta {
+    display: inline-grid;
+    gap: var(--space-1);
+    margin-top: var(--space-5);
+    color: var(--paper);
+  }
+
+  @media (min-width: 640px) {
+    .insta {
+      margin-top: 0;
+      text-align: right;
+    }
+  }
+
+  .insta__handle {
+    font-weight: 700;
+  }
+
+  .insta:hover .insta__handle {
     color: var(--lime);
   }
 

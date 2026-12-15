@@ -17,7 +17,7 @@ import { umami } from '../config/site';
 <script is:inline defer src={umami.src} data-website-id={umami.websiteId} data-domains={umami.domain}></script>
 
 <script>
-  import { bookingUrl, business, kakaoChannelUrl, naverTalkUrl } from '../config/site';
+  import { bookingUrl, business, instagram, kakaoChannelUrl, naverTalkUrl } from '../config/site';
 
   type Data = Record<string, string | number>;
   declare global {
@@ -60,6 +60,8 @@ import { umami } from '../config/site';
       const href = link.getAttribute('href') ?? '';
       const channel = channelOf(href);
       if (channel) return track('contact', { channel, place: placeOf(link) });
+      // 문의가 아니라 팔로우라 contact 비율에 섞지 않는다.
+      if (href === instagram.url) return track('instagram', { place: placeOf(link) });
       // "대관 문의하기"처럼 푸터 연락처로 내려가는 버튼. 실제 이동은 위 contact가 잡는다.
       if (href === '#contact') return track('inquire-button', { place: placeOf(link) });
       if (link.hasAttribute('data-open')) return track('photo-open', { photo: Number(link.dataset.open) + 1 });

@@ -46,6 +46,8 @@ export type Common = {
       phone: string;
       email: string;
     };
+    /** 사업자 정보 옆의 인스타그램 링크 머리말. 계정 이름은 config/site.ts. */
+    instagram: string;
     business: {
       company: { term: string; value: string };
       representative: { term: string; value: string };

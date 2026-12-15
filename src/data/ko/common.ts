@@ -48,6 +48,7 @@ export const common: Common = {
       phone: 'PHONE',
       email: 'EMAIL',
     },
+    instagram: 'INSTAGRAM',
     business: {
       company: { term: '상호', value: business.companyName },
       representative: { term: '대표', value: business.representative },

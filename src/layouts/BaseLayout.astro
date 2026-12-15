@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { business, geo, googleMapsUrl, naverMapUrl, naverSiteVerification } from '../config/site';
+import { business, geo, googleMapsUrl, instagram, naverMapUrl, naverSiteVerification } from '../config/site';
 import { rateLabel as koRateLabel } from '../data/ko/home';
 import { rateLabel as enRateLabel } from '../data/en/home';
 import { content } from '../data';
@@ -75,7 +75,7 @@ const jsonLd = {
   geo: { '@type': 'GeoCoordinates', ...geo },
   hasMap: [naverMapUrl, googleMapsUrl],
   // 같은 업체의 다른 얼굴. 에이전트가 사이트 · 네이버 플레이스 · 구글 프로필을 한 곳으로 묶게.
-  sameAs: [naverMapUrl, googleMapsUrl],
+  sameAs: [naverMapUrl, googleMapsUrl, instagram.url],
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: [

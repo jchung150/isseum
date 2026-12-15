@@ -54,6 +54,12 @@ export const business = {
 /** 네이버 지도 공유 링크. 구조화 데이터(BaseLayout의 hasMap)만 쓴다. */
 export const naverMapUrl = 'https://naver.me/xRgs5iMX';
 
+/**
+ * 인스타그램. 문의 창구가 아니라 행사 사진을 계속 올리는 곳이라 푸터의 문의 카드가 아닌
+ * 사업자 정보 줄 옆에 둔다(2026-12-15). 구조화 데이터 sameAs와 llms.txt도 읽는다.
+ */
+export const instagram = { url: 'https://www.instagram.com/isseum.space/', handle: '@isseum.space' } as const;
+
 /** 구글 비즈니스 프로필(구글 지도) 공유 링크. 소유자가 준 것(2026-12-15). 구조화 데이터만 쓴다. */
 export const googleMapsUrl = 'https://maps.app.goo.gl/WhNstZUUZJHhPkDv8';
 

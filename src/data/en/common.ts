@@ -52,6 +52,7 @@ export const common: Common = {
       phone: 'PHONE',
       email: 'EMAIL',
     },
+    instagram: 'INSTAGRAM',
     business: {
       company: { term: 'Company', value: 'YOUNGJUN PMC' },
       representative: { term: 'Representative', value: 'YONG CHUL, CHUNG' },
